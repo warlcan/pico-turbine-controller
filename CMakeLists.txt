@@ -33,9 +33,9 @@ project(fan-controller C CXX ASM)
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
-# Add executable. Default name is the project name, version 0.1
-
-add_executable(fan-controller fan-controller.c )
+add_executable(fan-controller 
+    src/main.c
+)
 
 pico_set_program_name(fan-controller "fan-controller")
 pico_set_program_version(fan-controller "0.1")
@@ -44,14 +44,12 @@ pico_set_program_version(fan-controller "0.1")
 pico_enable_stdio_uart(fan-controller 0)
 pico_enable_stdio_usb(fan-controller 0)
 
-# Add the standard library to the build
 target_link_libraries(fan-controller
-        pico_stdlib)
+    pico_stdlib
+)
 
-# Add the standard include files to the build
 target_include_directories(fan-controller PRIVATE
-        ${CMAKE_CURRENT_LIST_DIR}
+    ${CMAKE_CURRENT_LIST_DIR}/inc
 )
 
 pico_add_extra_outputs(fan-controller)
-
