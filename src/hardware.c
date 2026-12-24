@@ -1,0 +1,15 @@
+#include "hardware.h"
+
+static const uint32_t ANODE_MASK = (1u << DSP_ANODE_1) | (1u << DSP_ANODE_2);
+static const uint32_t CATHODE_MASK = (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_C) | (1u << DSP_PIN_D) | (1u << DSP_PIN_E) | (1u << DSP_PIN_F) | (1u << DSP_PIN_G);
+
+static void gpio_mask_init(uint32_t mask){
+    gpio_init_mask(mask);
+    gpio_set_mask(mask); 
+    gpio_set_dir_out_masked(mask);
+}
+
+void init_hardware(){
+    gpio_mask_init(ANODE_MASK);
+    gpio_mask_init(CATHODE_MASK);
+}
