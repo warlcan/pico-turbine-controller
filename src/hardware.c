@@ -7,9 +7,9 @@ static const uint32_t CATHODE_MASK =
                     (1u << DSP_PIN_G);
 
 static void gpio_mask_init(uint32_t mask){
-    gpio_init_mask(mask);
     gpio_set_mask(mask); 
     gpio_set_dir_out_masked(mask);
+    gpio_set_function_masked(mask, GPIO_FUNC_SIO);
 }
 
 void init_hardware(){
