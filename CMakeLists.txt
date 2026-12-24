@@ -35,6 +35,8 @@ pico_sdk_init()
 
 add_executable(fan-controller 
     src/main.c
+    src/display.c
+    src/hardware.c
 )
 
 pico_set_program_name(fan-controller "fan-controller")
