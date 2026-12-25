@@ -1,6 +1,6 @@
 #include "display.h"
 
-const uint32_t digit_map_masks[10] = {
+static const uint32_t digit_map_masks[10] = {
     (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_C) | (1u << DSP_PIN_D) | (1u << DSP_PIN_E) | (1u << DSP_PIN_F), // 0
     (1u << DSP_PIN_B) | (1u << DSP_PIN_C),                                                                                 // 1
     (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_D) | (1u << DSP_PIN_E) | (1u << DSP_PIN_G),                     // 2
@@ -30,5 +30,4 @@ void display_digit(uint8_t digit) {
     sleep_ms(1);
     display_element_digit(DSP_ANODE_2, element_digits[1]);
     sleep_ms(1);
-
 }
