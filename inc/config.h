@@ -12,4 +12,9 @@
 #define DSP_PIN_F 9
 #define DSP_PIN_G 11
 
+#define DSP_ANODES_MASK (1u << DSP_ANODE_1) | (1u << DSP_ANODE_2)
+#define DSP_CATHODES_MASK (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_C) | \
+                          (1u << DSP_PIN_D) | (1u << DSP_PIN_E) | (1u << DSP_PIN_F) | \
+                          (1u << DSP_PIN_G)
+
 #endif
