@@ -13,7 +13,7 @@ static const uint32_t digit_map_masks[10] = {
     (1u << DSP_PIN_A) | (1u << DSP_PIN_B) | (1u << DSP_PIN_C) | (1u << DSP_PIN_D) | (1u << DSP_PIN_F) | (1u << DSP_PIN_G)  // 9
 };
 
-static void display_element_digit(uint anode_pin, uint element_digit) {
+static void display_element_digit(uint8_t anode_pin, uint8_t element_digit) {
     gpio_set_mask(DSP_ANODES_MASK);
     gpio_set_mask(DSP_CATHODES_MASK);
 
