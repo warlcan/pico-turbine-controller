@@ -7,6 +7,5 @@ static void gpio_mask_init(uint32_t mask){
 }
 
 void init_hardware(){
-    gpio_mask_init(DSP_ANODES_MASK);
-    gpio_mask_init(DSP_CATHODES_MASK);
+    gpio_mask_init(DSP_ANODES_MASK | DSP_CATHODES_MASK);
 }
