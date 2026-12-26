@@ -19,7 +19,8 @@ void encoder_init(void) {
     gpio_set_irq_enabled(ENC_PIN_B, GPIO_IRQ_EDGE_RISE | GPIO_IRQ_EDGE_FALL, true);
 }
 
-void encoder_irq_handler(uint gpio, uint32_t events) {
+void encoder_irq_handler(uint gpio, uint32_t event_mask) {
+    (void)gpio; (void)event_mask;
     uint8_t a = gpio_get(ENC_PIN_A);
     uint8_t b = gpio_get(ENC_PIN_B);
     uint8_t state = (a << 1) | b;
