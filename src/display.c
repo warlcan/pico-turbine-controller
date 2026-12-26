@@ -26,6 +26,7 @@ static void render_digit(uint8_t anode_pin, uint8_t digit_value) {
 }
 
 static bool refresh_timer_callback(struct repeating_timer *t) {
+    (void)t;
     render_digit(ANODE_PINS[active_digit_index], digit_values[active_digit_index]);
     active_digit_index = (active_digit_index + 1) & 1;
     return true;
