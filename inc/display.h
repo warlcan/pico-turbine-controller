@@ -5,6 +5,7 @@
 
 #include "config.h"
 
-void display_digit(uint8_t digit);
+void display_init(void);
+void display_set_number(uint8_t number);
 
 #endif
