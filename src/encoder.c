@@ -1,7 +1,7 @@
 #include "encoder.h"
 
-volatile int32_t encoder_value = 0;
-volatile int8_t  edge_accum    = 0;
+volatile int8_t  encoder_value  = 0;
+volatile int8_t  edge_accum     = 0;
 volatile uint8_t last_enc_state = 0;
 
 const int8_t enc_states[16] = {
@@ -38,8 +38,8 @@ void encoder_irq_handler(uint gpio, uint32_t events) {
         edge_accum = 0;
     }
 }
-int32_t encoder_get_value(void) {
-    int32_t v = encoder_value;
+uint8_t encoder_get_value(void) {
+    int8_t v = encoder_value;
     if (v < 0)  v = 0;
     if (v > 99) v = 99;
     return v;
