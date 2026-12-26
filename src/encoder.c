@@ -12,8 +12,8 @@ const int8_t enc_states[16] = {
 };
 
 void encoder_init(void) {
-    gpio_init(ENC_PIN_A); gpio_set_dir(ENC_PIN_A, GPIO_IN); gpio_pull_up(ENC_PIN_A);
-    gpio_init(ENC_PIN_B); gpio_set_dir(ENC_PIN_B, GPIO_IN); gpio_pull_up(ENC_PIN_B);
+    gpio_init(ENC_PIN_A); gpio_pull_up(ENC_PIN_A);
+    gpio_init(ENC_PIN_B); gpio_pull_up(ENC_PIN_B);
 
     gpio_set_irq_enabled_with_callback(ENC_PIN_A, GPIO_IRQ_EDGE_RISE | GPIO_IRQ_EDGE_FALL, true, &encoder_irq_handler);
     gpio_set_irq_enabled(ENC_PIN_B, GPIO_IRQ_EDGE_RISE | GPIO_IRQ_EDGE_FALL, true);
